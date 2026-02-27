@@ -1,0 +1,64 @@
+.download-cv-btn {
+    position: fixed;
+    bottom: 6rem;
+    right: 2rem;
+    z-index: 999;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: var(--color-white);
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-lg);
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+}
+
+.download-cv-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 40px rgba(139, 155, 163, 0.4);
+    color: var(--color-white);
+}
+
+.download-cv-btn svg {
+    font-size: 1.3rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .download-cv-btn {
+        bottom: 5rem;
+        right: 1rem;
+        padding: 0.8rem 1.2rem;
+        font-size: 0.85rem;
+    }
+
+    .download-cv-btn span {
+        display: none;
+    }
+
+    .download-cv-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .download-cv-btn svg {
+        font-size: 1.5rem;
+    }
+}

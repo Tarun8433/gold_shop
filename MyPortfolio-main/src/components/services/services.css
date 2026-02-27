@@ -1,0 +1,129 @@
+.services__container{
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 2rem;
+    padding: 2rem 0;
+    scroll-snap-type: x mandatory;
+}
+
+.services__container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.services__container::-webkit-scrollbar-track {
+    background: var(--color-bg-variant);
+    border-radius: 10px;
+}
+
+.services__container::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 10px;
+}
+
+.service{
+    background: var(--color-white);
+    border-radius: 1.5rem;
+    border: 2px solid var(--color-bg-variant);
+    min-width: calc(50% - 1rem);
+    max-width: calc(50% - 1rem);
+    height: fit-content;
+    transition: var(--transition);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+}
+
+.service:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+}
+
+.service__head {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.service__head h3 {
+    color: var(--color-white);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.service__list {
+    padding: 2rem;
+}
+
+.service__list li{
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--color-bg);
+}
+
+.service__list li:hover {
+    background: var(--color-bg-variant);
+    transform: translateX(5px);
+}
+
+.service__list-icon{
+    color: var(--color-primary);
+    margin-top: 2px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.service__list p {
+    font-size: 0.9rem;
+    color: var(--color-dark);
+}
+
+.slide-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-bg-variant);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.indicator.active {
+    background: var(--color-primary);
+    width: 30px;
+    border-radius: 6px;
+}
+
+/* =============== MEDIA QUERIES (MEDIAM DEVICES) ===============*/
+@media screen and (max-width: 1024px) {
+    .service {
+        min-width: calc(50% - 0.5rem);
+        max-width: calc(50% - 0.5rem);
+    }
+}
+
+/* =============== MEDIA QUERIES (SMALLER DEVICES)===============*/
+@media screen and (max-width: 600px) {
+    .service {
+        min-width: 85%;
+        max-width: 85%;
+    }
+
+    .services__container {
+        gap: 1rem;
+    }
+}
